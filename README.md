@@ -1,17 +1,60 @@
-# my_rfid_esp 
+# RFID Door Platform – Application mobile
 
-A new Flutter project.
+Application Flutter pour administrer une plateforme de contrôle d’accès par cartes RFID. Elle communique avec une API REST, également utilisée par des lecteurs ESP32.
 
-## Getting Started
+## Fonctionnalités
 
-This project is a starting point for a Flutter application.
+**Administrateur**
+- Tableau de bord et statistiques
+- Gestion des utilisateurs autorisés
+- Gestion des cartes RFID et enrôlement par scan sur un lecteur
+- Affectation des cartes aux utilisateurs
+- Gestion des appareils et régénération de leurs jetons
+- Consultation des journaux d’accès
 
-A few resources to get you started if this is your first Flutter project:
+**Agent**
+- Tableau de bord
+- Consultation des journaux d’accès
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Technologies
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter / Dart
+- Provider (gestion d’état)
+- API REST (`http`), authentification par cookie de session
+- SharedPreferences (session locale)
+
+## Installation
+
+Prérequis : Flutter avec Dart 3.11.3 ou plus récent, et un téléphone ou émulateur Android.
+
+```bash
+git clone https://github.com/rafanomezantsoacrescent/androidrfid7.git
+cd androidrfid7
+flutter pub get
+flutter run
+```
+
+## Configuration
+
+L’adresse du serveur se trouve dans `lib/config/app_config.dart` :
+
+- `useLocal = false` : serveur en ligne (`prodUrl`)
+- `useLocal = true` : serveur local (remplacez `localUrl` par l’adresse de votre machine)
+
+Un compte sur la plateforme est nécessaire pour se connecter.
+
+## Structure
+
+```
+lib/
+├── config/     # Thème et configuration
+├── models/     # Modèles de données
+├── services/   # API et authentification
+├── screens/    # Écrans de l’application
+└── widgets/    # Composants réutilisables
+```
+
+## Auteur
+
+**Rafanomezantsoa Crescent Berthieu Victorien**  
+GitHub : [rafanomezantsoacrescent](https://github.com/rafanomezantsoacrescent)
